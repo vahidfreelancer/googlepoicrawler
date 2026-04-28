@@ -1,0 +1,32 @@
+{
+  "name": "googlepoicrawler",
+  "version": "1.0.0",
+  "description": "Crawl POIs along a route using Google APIs",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "ts-node src/index.ts"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "packageManager": "pnpm@10.33.2",
+  "dependencies": {
+    "@googlemaps/google-maps-services-js": "^3.4.2",
+    "@mapbox/polyline": "^1.2.1",
+    "@turf/turf": "^7.3.5",
+    "better-sqlite3": "^12.9.0",
+    "bottleneck": "^2.19.5",
+    "dotenv": "^17.4.2",
+    "yargs": "^18.0.0"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/mapbox__polyline": "^1.0.5",
+    "@types/node": "^25.6.0",
+    "@types/yargs": "^17.0.35",
+    "ts-node": "^10.9.2",
+    "typescript": "^6.0.3"
+  }
+}
