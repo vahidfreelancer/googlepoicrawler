@@ -114,9 +114,9 @@ pnpm start --source "Tehran" --destination "Karaj"
 
 ```bash
 pnpm dev \
-  --source "A" \
-  --destination "B" \
-  --waypoints "C" "D" \
+  --source "Ponte Trebbia, Piacenza, Italy" \
+  --destination "Caserma, Piacenza, Italy" \
+  --waypoints "San Nicolo, Piacenza, Italy; San Nicolo a Trebbia, Piacenza, Italy" \
   --radius 200 \
   --sampling-ratio 0.6 \
   --output results.db
