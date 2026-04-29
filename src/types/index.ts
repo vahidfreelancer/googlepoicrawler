@@ -21,3 +21,23 @@ export interface SampledPoint {
   lng: number;
   distance: number;
 }
+
+export interface PlaceResult {
+  id: string;
+  displayName?: {
+    text: string;
+    languageCode?: string;
+  };
+  formattedAddress?: string;
+  primaryType?: string;
+  location?: {
+    latitude: number;
+    longitude: number;
+  };
+  internationalPhoneNumber?: string;
+  regularOpeningHours?: Record<string, any>; // regularOpeningHours contains nested data (openNow, periods, weekdayDescriptions)
+}
+
+export interface SearchNearbyResponse {
+  places?: PlaceResult[];
+}

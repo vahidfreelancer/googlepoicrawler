@@ -11,13 +11,22 @@ import { PlacesService } from './services/places';
 import { DatabaseService } from './database/db';
 import type { RouteInput } from './types';
 
-dotenv.config();
+dotenv.config({ quiet: true });
 
 const argv = yargs(hideBin(process.argv)).help()
   .options({
     source: { type: 'string', description: 'Source location' },
     destination: { type: 'string', description: 'Destination location' },
-    waypoints: { type: 'string', coerce: ((value: string) => value.split(';').map(v => v.trim())), description: 'Waypoints (semicolon-separated)' },
+    waypoints: {
+      type: 'string',
+      coerce: (value: string | string[]) => {
+        if (!value) return [];
+        // If Yargs captures an array, join it back together before splitting
+        const strValue = Array.isArray(value) ? value.join(';') : value;
+        return strValue.split(';').map(v => v.trim()).filter(Boolean); // filter(Boolean) removes empty strings
+      },
+      description: 'Waypoints (semicolon-separated)'
+    },
     file: { type: 'string', description: 'Input file path' },
     radius: { type: 'number', default: 200, description: 'Nearby search radius in meters' },
     'sampling-ratio': { type: 'number', default: 0.6, description: 'Sampling interval ratio of radius (0-1)' },
@@ -73,10 +82,30 @@ async function main () {
   if (!process.env.GOOGLE_API_KEY) {
     throw new Error('GOOGLE_API_KEY is missing in environment variables');
   }
+
+  const db = new DatabaseService(argv.output);
+  const crawler = new POICrawler(
+    DirectionsService,
+    GeometryService,
+    PlacesService,
+    db
+  );
+
+  try {
+    await crawler.run(
+      input.source,
+      input.destination,
+      argv.radius,
+      argv['sampling-ratio'],
+      input.waypoints
+    );
+  } finally {
+    db.close();
   }
+}
 
 
-  main().catch((err) => {
-    Logger.error(err);
-    process.exit(1);
-  });
+main().catch((err) => {
+  Logger.error(err);
+  process.exit(1);
+});

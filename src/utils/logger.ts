@@ -1,17 +1,21 @@
 export class Logger {
-  static info(message: string, ...args: any[]): void {
-    console.log(`[INFO] ${new Date().toISOString()} - ${message}`, ...args);
+  private static getPrefix (level: string): string {
+    return `[${level}] ${new Date().toISOString()}`;
   }
 
-  static error(message: string, ...args: any[]): void {
-    console.error(`[ERROR] ${new Date().toISOString()} - ${message}`, ...args);
+  static info (message: any, ...args: any[]): void {
+    console.log(`${Logger.getPrefix('INFO')} -`, message, ...args);
   }
 
-  static warn(message: string, ...args: any[]): void {
-    console.warn(`[WARN] ${new Date().toISOString()} - ${message}`, ...args);
+  static error (message: any, ...args: any[]): void {
+    console.error(`${Logger.getPrefix('ERROR')} -`, message, ...args);
   }
 
-  static success(message: string, ...args: any[]): void {
-    console.log(`[SUCCESS] ${new Date().toISOString()} - ${message}`, ...args);
+  static warn (message: any, ...args: any[]): void {
+    console.warn(`${Logger.getPrefix('WARN')} -`, message, ...args);
+  }
+
+  static success (message: any, ...args: any[]): void {
+    console.log(`${Logger.getPrefix('SUCCESS')} -`, message, ...args);
   }
 }
