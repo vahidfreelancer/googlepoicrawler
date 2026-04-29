@@ -29,6 +29,8 @@ The crawler:
 - `better-sqlite3`
 - `yargs`
 - `dotenv`
+- `eslint`
+- `vitest`
 
 ## Prerequisites
 
@@ -154,3 +156,18 @@ Results are stored in a SQLite database (`results.db` by default), table: `pois`
 - `telephone` (TEXT)
 - `business_hours` (TEXT)
 - `extra_data` (TEXT, full place object JSON)
+
+## Tests
+
+Run all tests:
+
+```bash
+pnpm test
+```
+
+## Notes & Tradeoffs
+
+- Waypoints are sent as-is and **not optimized** (`optimize: false`) intentionally to preserve input order.
+- The Places Nearby API limits results to 60 per location via pagination. In dense areas (like a city center), the result list may be truncated, causing some POIs to be missed. Adding support for Place _"type"_ filters could help mitigate this issue.
+- If sampling interval is too large relative to radius, you may miss POIs between sample points. A good starting point is ratio = 0.5–0.7.
+- If sampling interval is too small relative to radius, you may have too many requests. There is a rate limiting to avoid hitting per-second query limits but still be cautious.

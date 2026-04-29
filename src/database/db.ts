@@ -26,7 +26,7 @@ export class DatabaseService {
     `);
   }
 
-  async insertPOI (poi: POI): Promise<void> {
+  insertPOI (poi: POI): void {
     const stmt = this.db.prepare(`
         INSERT OR IGNORE INTO pois 
         (place_id, name, address, type, latitude, longitude, telephone, business_hours, extra_data)

@@ -10,7 +10,7 @@ const placesLimiter = new Bottleneck({
 });
 
 // Handle rate limit errors with exponential backoff, up to 3 attempts
-placesLimiter.on('failed', async (error: any, jobInfo) => {
+placesLimiter.on('failed', (error: any, jobInfo) => {
   const isRateLimit = error?.status === 429;
 
   if (isRateLimit && jobInfo.retryCount < 3) {
@@ -65,7 +65,7 @@ export class PlacesService {
         // Read the raw text first so we don't lose it if JSON parsing fails
         const rawErrorText = await response.text();
 
-        let errorData = {};
+        let errorData: Record<any, any>;
         try {
           errorData = JSON.parse(rawErrorText);
         } catch (e) {

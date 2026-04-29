@@ -52,7 +52,7 @@ export class POICrawler {
         if (!place.id || visitedPlaceIds.has(place.id)) continue;
         visitedPlaceIds.add(place.id);
 
-        await this.db.insertPOI({
+        this.db.insertPOI({
           place_id: place.id,
           name: place.displayName?.text || '',
           address: place.formattedAddress || '',
